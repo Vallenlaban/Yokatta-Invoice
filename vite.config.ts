@@ -6,7 +6,10 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const base = process.env.VITE_BASE_PATH || '/';
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -20,7 +23,7 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: '/',
+          id: base,
           name: 'Yokatta Invoice',
           short_name: 'YLI Invoice',
           description:
@@ -28,23 +31,23 @@ export default defineConfig(() => {
           theme_color: '#0A2C63',
           background_color: '#F1F6FC',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${base}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${base}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${base}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -54,10 +57,10 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2}', 'assets/aistudio/logo*.png'],
           globIgnores: ['**/Yokatta_Invoice*.pdf', '**/image_*.png'],
-          navigateFallback: '/index.html',
+          navigateFallback: `${base}index.html`,
           runtimeCaching: [
             {
-              urlPattern: /\/assets\/.*\.(?:png|jpg|jpeg|svg|webp)$/i,
+              urlPattern: /assets\/.*\.(?:png|jpg|jpeg|svg|webp)$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'app-images-cache',

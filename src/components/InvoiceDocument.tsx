@@ -88,7 +88,7 @@ export const InvoiceDocument: React.FC<InvoiceDocumentProps> = ({ invoice, setti
               </div>
             ) : (
               <img
-                src="/assets/aistudio/logo%20yli%20no%20bg.png"
+                src={`${import.meta.env.BASE_URL}assets/aistudio/logo%20yli%20no%20bg.png`}
                 alt={settings.companyName}
                 referrerPolicy="no-referrer"
                 style={{

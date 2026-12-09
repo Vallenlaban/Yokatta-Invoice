@@ -136,7 +136,9 @@ export async function exportInvoiceToPdf(
   const blueRgb = parseHexRgb(settings.headerBgColor || '#8BC3EC');
 
   const [logoAsset, signatureAsset] = await Promise.all([
-    loadImageAsset(settings.logoDataUrl || '/assets/aistudio/logo%20yli%20no%20bg.png'),
+    loadImageAsset(
+      settings.logoDataUrl || `${import.meta.env.BASE_URL}assets/aistudio/logo%20yli%20no%20bg.png`
+    ),
     settings.signatureDataUrl ? loadImageAsset(settings.signatureDataUrl) : Promise.resolve(null),
   ]);
 

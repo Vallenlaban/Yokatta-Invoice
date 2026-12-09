@@ -177,7 +177,7 @@ export default function App() {
         {/* Brand Emblem */}
         <div className="flex flex-col items-center text-center pb-7">
           <img
-            src="/assets/aistudio/logo%20yli%20no%20bg2.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/logo%20yli%20no%20bg2.png`}
             alt="YLI Logo"
             className="h-14 w-auto object-contain mb-2"
           />
