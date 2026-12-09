@@ -1,11 +1,28 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { WifiOff } from 'lucide-react';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
 export const OfflineIndicator: React.FC = () => {
   const isOnline = useOnlineStatus();
+  const [visible, setVisible] = useState<boolean>(!isOnline);
 
-  if (isOnline) return null;
+  useEffect(() => {
+    if (isOnline) {
+      setVisible(false);
+      return;
+    }
+
+    setVisible(true);
+    const timer = window.setTimeout(() => {
+      setVisible(false);
+    }, 4000);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [isOnline]);
+
+  if (isOnline || !visible) return null;
 
   return (
     <div
