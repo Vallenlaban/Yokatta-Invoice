@@ -8,50 +8,54 @@ import {
 } from '../types/invoice';
 import { generateId } from '../utils/terbilang';
 
+// Nilai awal profil perusahaan untuk faktur dan halaman pengaturan.
 export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   companyName: 'PT. Yokatta Laban Investama',
   tagline: 'Rent Car, Airport Shuttle, Delievery Service, Japanese-Indonesian Translate (Freelance)',
   office:
-    'Jl. Raya Dasana Indah Blok RA 05/24, Kel. Bojong Nangka Kec. Kelapa Dua, Karawaci, Kab. Tangerang, Banten',
-  contactPerson: '+62 813 1916 6541',
-  npwp: '73.712.658. 1-451.000',
-  nppkb: '73.712.658. 1-451.000',
-  email: 'omriyokatta@gmail.com',
+    'Jl. Kelapa No. 123, Tangerang',
+  contactPerson: '+62 800 000 000',
+  npwp: '00.000.000. 0-000.000',
+  nppkb: '00.000.000. 0-000.000',
+  email: 'kontak@gmail.com',
   logoDataUrl: null,
   signatureDataUrl: null,
-  bankName: 'Bank of BRI',
-  bankAccountNo: '1145-01-000229-500',
-  bankAccountHolder: 'Omri Silaban',
-  signatoryName: 'LIKE JB TUMBUAN',
+  bankName: 'Bank of Indonesia',
+  bankAccountNo: '0000-00-000000-000',
+  bankAccountHolder: 'Joko Santoso',
+  signatoryName: 'Andi Santoso',
   signatoryTitle: 'Account',
   headerBgColor: '#8BC3EC',
 };
 
+// Contoh pelanggan yang bisa dipakai sebagai data awal.
 export const DEFAULT_SAVED_CUSTOMERS: SavedCustomer[] = [
   {
     id: 'cust-mscm',
-    label: 'MSCM Malaysia',
-    customerLines: 'Mr. Nozaki MD\nMr. Ogawa\nMr. Azizul\nFrom: MSCM Malaysia',
+    label: 'ABCD Company',
+    customerLines: 'Mr. Bagus RD\nMr. Reza\nMr. Akmal\nFrom: MSCM Company',
     defaultTerm: 'Request',
   },
 ];
 
+// Contoh data kendaraan dan pengemudi yang dapat digunakan kembali.
 export const DEFAULT_SAVED_FLEET: SavedFleet[] = [
   {
     id: 'fleet-1',
-    driver: 'Mr Marjuki',
+    driver: 'Mr Lukman',
     carType: 'Kijang Inova',
-    plateNumber: 'B 1367 WZC',
+    plateNumber: 'B 1234 CDE',
   },
 ];
 
+// Membuat faktur contoh lengkap; profil pembayaran diambil dari pengaturan yang diberikan.
 export function createSampleInvoice(settings: CompanySettings = DEFAULT_COMPANY_SETTINGS): InvoiceData {
   return {
     id: 'inv-sample-144',
     invoiceNo: 'YLI/144/12/26',
     orderDate: '14th - 17th Dec 2026',
     termOfPayment: 'Request',
-    customerLines: 'Mr. Nozaki MD\nMr. Ogawa\nMr. Azizul\nFrom: MSCM Malaysia',
+    customerLines: 'Mr. Bagus RD\nMr. Reza\nMr. Akmal\nFrom: MSCM Company',
     items: [
       {
         id: 'item-1',
@@ -60,9 +64,9 @@ export function createSampleInvoice(settings: CompanySettings = DEFAULT_COMPANY_
         unit: 'Unit',
         unitPrice: 7504000,
         details: [
-          { id: 'd-1', label: 'Driver', value: 'Mr Marjuki' },
+          { id: 'd-1', label: 'Driver', value: 'Mr Lukman' },
           { id: 'd-2', label: 'Car Type', value: 'Kijang Inova' },
-          { id: 'd-3', label: 'Plate Number', value: 'B 1367 WZC' },
+          { id: 'd-3', label: 'Plate Number', value: 'B 1234 CDE' },
           { id: 'd-4', label: 'Period', value: '14th - 17th Dec 2026' },
           { id: 'd-5', label: 'Pick up time', value: '11.00 am' },
           {
@@ -86,9 +90,11 @@ export function createSampleInvoice(settings: CompanySettings = DEFAULT_COMPANY_
   };
 }
 
+// Membuat baris item kosong beserta label detail sesuai jenis layanan yang dipilih.
 export function createPresetLineItem(preset: ServicePresetKey): InvoiceLineItem {
   switch (preset) {
     case 'rent_car':
+      // Pola detail untuk layanan sewa mobil.
       return {
         id: generateId(),
         title: 'Rent Car',
@@ -105,6 +111,7 @@ export function createPresetLineItem(preset: ServicePresetKey): InvoiceLineItem 
         ],
       };
     case 'airport_shuttle':
+      // Pola detail untuk layanan antar-jemput bandara.
       return {
         id: generateId(),
         title: 'Airport Shuttle',
@@ -121,6 +128,7 @@ export function createPresetLineItem(preset: ServicePresetKey): InvoiceLineItem 
         ],
       };
     case 'delivery_service':
+      // Pola detail untuk layanan pengiriman barang.
       return {
         id: generateId(),
         title: 'Delivery Service',
@@ -136,6 +144,7 @@ export function createPresetLineItem(preset: ServicePresetKey): InvoiceLineItem 
         ],
       };
     case 'translate_service':
+      // Pola detail untuk layanan penerjemah.
       return {
         id: generateId(),
         title: 'Japanese - Indonesian Translate',
@@ -151,6 +160,7 @@ export function createPresetLineItem(preset: ServicePresetKey): InvoiceLineItem 
       };
     case 'custom':
     default:
+      // Pola umum jika pengguna memilih layanan yang dibuat sendiri.
       return {
         id: generateId(),
         title: 'Service Item',
