@@ -135,7 +135,7 @@ export const InvoiceEditorPanel: React.FC<InvoiceEditorPanelProps> = ({
             rows={3}
             value={invoice.customerLines}
             onChange={(e) => updateField('customerLines', e.target.value)}
-            placeholder={'Mr. Nozaki MD\nMr. Ogawa\nMr. Azizul\nFrom: MSCM Malaysia'}
+            placeholder={'Mr. Bagus RD\nMr. Reza\nMr. Akmal\nFrom: MSCM Company'}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-base sm:text-sm text-slate-900 leading-snug focus:border-[#1D72E8] focus:outline-none focus:ring-1 focus:ring-[#1D72E8]"
           />
         </div>
